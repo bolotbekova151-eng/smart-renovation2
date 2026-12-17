@@ -18,7 +18,8 @@ from consumption import estimate as estimate_consumption
 from schemas import EstimateRequest,MaterialCalculationRequest
 from room_geometry import room_geometry
 app=FastAPI(title="Smart Renovation API",version="2.4.0",description="Планирование полного или частичного ремонта, список покупок и проверка сметы.")
-app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173"],allow_credentials=True,allow_methods=["GET","POST","OPTIONS"],allow_headers=["*"])
+import os
+app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173",os.getenv("FRONTEND_URL","").rstrip("/")],allow_credentials=True,allow_methods=["GET","POST","PUT","DELETE","OPTIONS"],allow_headers=["*"])
 
 @app.exception_handler(HTTPException)
 async def http_error_handler(request: Request, exc: HTTPException):
